@@ -69,7 +69,7 @@
 /* ------------------------------------------------------------
    2. DASAR & TIPOGRAFI
    ------------------------------------------------------------ */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 14px); }
 
 body {
   background-color: var(--bg);
@@ -79,7 +79,12 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* Token panjang tanpa spasi (email/URL) tidak boleh meluber keluar layar */
+  overflow-wrap: break-word;
 }
+
+/* Saat lompat ke anchor #id, judul tidak tertutup navbar sticky */
+section[id], [id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 
 h1, h2, h3, h4, .display-serif {
   font-family: var(--font-display);
@@ -179,6 +184,23 @@ a:hover { color: var(--gold-2); }
 .corner-frame::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
 .corner-frame:hover::before,
 .corner-frame:hover::after { opacity: 1; width: 40px; height: 40px; }
+
+/* Bingkai logo / monogram pembuat (tentang) */
+.brand-figure {
+  margin: 0;
+  padding: clamp(12px, 2.4vw, 18px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--surface-2), var(--bg-soft));
+  box-shadow: var(--shadow-md);
+}
+.brand-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-lg) - 14px);
+}
 
 /* ------------------------------------------------------------
    4. NAVBAR
@@ -325,7 +347,7 @@ a:hover { color: var(--gold-2); }
 /* Kartu statistik hero */
 .stat-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -353,12 +375,15 @@ a:hover { color: var(--gold-2); }
   --bs-btn-focus-shadow-rgb: 176, 134, 47;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
+  max-width: 100%;
   padding: 0.78rem 1.6rem;
   border-radius: 999px;
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
+  text-align: center;
   color: #fff;
   background: linear-gradient(135deg, var(--gold), #8a6620);
   box-shadow: 0 14px 30px -14px var(--gold);
@@ -369,12 +394,15 @@ a:hover { color: var(--gold-2); }
 .btn-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
+  max-width: 100%;
   padding: 0.78rem 1.6rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   font-weight: 600;
   font-size: 0.95rem;
+  text-align: center;
   color: var(--text);
   background: transparent;
   transition: all 0.3s var(--ease);
@@ -410,6 +438,19 @@ a:hover { color: var(--gold-2); }
 }
 .card-lux h3 { margin-bottom: 0.55rem; }
 .card-lux p { margin-bottom: 0; font-size: 0.96rem; }
+
+/* Badge ikon bergaris (kartu sosial) + aksen emas saat hover */
+.icon-badge.badge-outline {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.card-lux:hover .badge-outline {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
 
 .card-link { display: block; color: inherit; }
 .card-link:hover { color: inherit; }
@@ -480,7 +521,7 @@ a:hover { color: var(--gold-2); }
 /* Rangkuman & Kesimpulan */
 .summary-points {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 0.9rem;
   margin: 1.6rem 0;
 }
@@ -757,6 +798,83 @@ a:hover { color: var(--gold-2); }
 .accordion-button:not(.collapsed) { background: var(--gold-soft); color: var(--gold); box-shadow: none; }
 .accordion-button:focus { box-shadow: none; border-color: var(--line); }
 .accordion-body { color: var(--text-soft); font-size: 0.96rem; }
+
+/* ------------------------------------------------------------
+   16. PROFIL & BIODATA (halaman Pembuat)
+   ------------------------------------------------------------ */
+/* Grid data diri */
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(228px, 100%), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.bio-item { background: var(--surface); padding: 1.1rem 1.2rem; }
+.bio-item dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+.bio-item dd {
+  margin: 0.4rem 0 0;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+/* Daftar tautan (proyek) */
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 0 1rem;
+}
+.link-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--text-soft);
+  font-size: 0.93rem;
+  padding: 0.4rem 0.1rem;
+  border-bottom: 1px dashed var(--line);
+  /* URL judul repo bisa sangat panjang & tanpa spasi */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.link-list a:hover { color: var(--gold); border-color: var(--gold); }
+.link-list a::before { content: "↗"; color: var(--gold); font-size: 0.85em; line-height: 1; }
+
+/* Daftar sertifikat (teks) */
+.cert-list { margin: 0; padding-left: 1.15rem; color: var(--text-soft); font-size: 0.93rem; }
+.cert-list li { margin-bottom: 0.5rem; line-height: 1.6; }
+.cert-list strong { color: var(--text); }
+.cert-list a { color: var(--gold); }
+
+/* Kartu prestasi */
+.achv {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  height: 100%;
+}
+.achv .medal { font-size: 1.5rem; line-height: 1; }
+.achv h3 { font-size: 1.02rem; margin: 0 0 0.2rem; }
+.achv p { font-size: 0.9rem; margin: 0; color: var(--muted); }
+
+/* Kelompok tech stack */
+.stack-group h3 { font-size: 1.02rem; margin-bottom: 0.75rem; }
 
 @media (max-width: 991.98px) {
   .site-nav .navbar-collapse {
